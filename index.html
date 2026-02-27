@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Btn - Event Delegation</title>
+</head>
+<body>
+
+    <div id="card-container">
+        <div class="delete-card-class">
+            <p>Card 1</p>
+            <button class="delete-btn">Delete</button>
+        </div>
+
+        <div class="delete-card-class">
+            <p>Card 2</p>
+            <button class="delete-btn">Delete</button>
+        </div>
+
+        <div class="delete-card-class">
+            <p>Card 3</p>
+            <button class="delete-btn">Delete</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('card-container').addEventListener('click', function(e) {
+            // Check if the clicked element is a delete button
+            if (e.target.classList.contains('delete-btn')) {
+                
+                // Find the closest parent card
+                const card = e.target.closest('.delete-card-class');
+                
+                // Remove the card
+                card.remove();
+            }
+        });
+    </script>
+
+</body>
+</html>
